@@ -3,10 +3,10 @@
    ========================================================= */
 
 (function () {
-  // Links de checkout configuráveis (troque pelas suas URLs reais)
+  // Links reais de checkout Cakto
   const CHECKOUT_URLS = {
-    completo: '#checkout-completo',
-    basico: '#checkout-basico'
+    completo: 'https://pay.cakto.com.br/g3s45hg_1557048',
+    basico: 'https://pay.cakto.com.br/38haoxq_1557146'
   };
 
   // ---------- FAQ Accordion exclusivo ----------
@@ -52,9 +52,11 @@
       if (pkg === 'completo') {
         pkgBtn.textContent = 'Quero o Pacote Completo →';
         pkgBtn.dataset.plan = 'completo';
+        pkgBtn.setAttribute('href', CHECKOUT_URLS.completo);
       } else {
         pkgBtn.textContent = 'Quero só o Manual →';
         pkgBtn.dataset.plan = 'basico';
+        pkgBtn.setAttribute('href', CHECKOUT_URLS.basico);
       }
     }
   }
@@ -94,38 +96,29 @@
     }
   });
 
-  function showCheckoutDemo(plan) {
-    const titleEl = document.getElementById('checkout-modal-title');
-    const descEl = document.getElementById('checkout-modal-desc');
-    const priceEl = document.getElementById('checkout-modal-price');
-    if (plan === 'basico') {
-      titleEl.textContent = 'Pacote Básico selecionado';
-      descEl.textContent = 'Manual Anti-Bullying com 150 situações ilustradas em 6 capítulos. Conecte seu link real de pagamento (Wiapy, Kiwify, Hotmart, etc.) no arquivo main.js.';
-      priceEl.textContent = 'R$ 19,90';
-    } else {
-      titleEl.textContent = 'Pacote Completo selecionado';
-      descEl.textContent = 'Manual Anti-Bullying + todos os 7 bônus especiais e modelos editáveis. Conecte seu link real de pagamento (Wiapy, Kiwify, Hotmart, etc.) no arquivo main.js.';
-      priceEl.textContent = 'R$ 39,90';
-    }
-    openModal('modal-checkout-demo');
+  function goToCheckout(plan) {
+    const url = CHECKOUT_URLS[plan] || CHECKOUT_URLS.completo;
+    window.location.href = url;
   }
 
   if (pkgBtn) {
+    pkgBtn.setAttribute('href', CHECKOUT_URLS.completo);
     pkgBtn.addEventListener('click', (e) => {
       e.preventDefault();
       if (selectedPkg === 'basico') {
         openModal('manual-basic-upgrade');
       } else {
-        showCheckoutDemo('completo');
+        goToCheckout('completo');
       }
     });
   }
 
   document.querySelectorAll('[data-direct-checkout]').forEach((btn) => {
+    const plan = btn.dataset.directCheckout || 'completo';
+    btn.setAttribute('href', CHECKOUT_URLS[plan] || CHECKOUT_URLS.completo);
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const plan = btn.dataset.directCheckout || 'completo';
-      showCheckoutDemo(plan);
+      goToCheckout(plan);
     });
   });
 
@@ -134,7 +127,7 @@
     acceptUpgrade.addEventListener('click', () => {
       closeModal(document.getElementById('manual-basic-upgrade'));
       selectPackage('completo');
-      showCheckoutDemo('completo');
+      goToCheckout('completo');
     });
   }
 
@@ -142,7 +135,7 @@
   if (keepBasic) {
     keepBasic.addEventListener('click', () => {
       closeModal(document.getElementById('manual-basic-upgrade'));
-      showCheckoutDemo('basico');
+      goToCheckout('basico');
     });
   }
 
