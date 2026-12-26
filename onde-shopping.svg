@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#f4f1f8"/>
+  <rect x="44" y="54" width="552" height="320" rx="26" fill="#ffffff" stroke="#e4dff0" stroke-width="4"/>
+  <!-- Mall arches -->
+  <path d="M88 374 V190 A64 64 0 0 1 216 190 V374" fill="#ede9fe"/>
+  <path d="M256 374 V190 A64 64 0 0 1 384 190 V374" fill="#e6f7f5"/>
+  <path d="M424 374 V190 A64 64 0 0 1 552 190 V374" fill="#ffe8dc"/>
+  <!-- Info Desk -->
+  <rect x="220" y="294" width="200" height="80" rx="14" fill="#0d9488" stroke="#24193d" stroke-width="4"/>
+  <circle cx="320" cy="334" r="18" fill="#ffffff"/>
+  <text x="320" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="22" fill="#0d9488">i</text>
+  <!-- Security Guard -->
+  <g transform="translate(274,186)">
+    <rect x="14" y="68" width="64" height="58" rx="20" fill="#24193d"/>
+    <circle cx="46" cy="40" r="28" fill="#e5ac85" stroke="#24193d" stroke-width="3.5"/>
+    <path d="M16 32 Q46 10 76 32" fill="#24193d"/>
+    <circle cx="38" cy="40" r="3" fill="#24193d"/><circle cx="54" cy="40" r="3" fill="#24193d"/>
+    <path d="M38 52 Q46 58 54 52" stroke="#24193d" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <!-- Calm Child -->
+  <g transform="translate(116,258)">
+    <rect x="18" y="64" width="52" height="90" rx="20" fill="#ff6b35" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="44" cy="36" r="26" fill="#f7c8a5" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="36" cy="36" r="3" fill="#24193d"/><circle cx="52" cy="36" r="3" fill="#24193d"/>
+    <path d="M37 48 Q44 53 51 48" stroke="#24193d" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

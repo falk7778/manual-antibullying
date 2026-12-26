@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#fef6ee"/>
+  <rect x="0" y="318" width="640" height="162" fill="#bbf7d0"/>
+  <!-- Bunting flags -->
+  <path d="M0 78 Q320 142 640 78" stroke="#24193d" stroke-width="3" fill="none"/>
+  <polygon points="60,92 100,100 76,142" fill="#ff6b35"/>
+  <polygon points="150,106 192,110 168,154" fill="#6d28d9"/>
+  <polygon points="248,113 292,114 270,158" fill="#0d9488"/>
+  <polygon points="348,114 392,113 370,158" fill="#f59e0b"/>
+  <polygon points="448,110 490,106 472,154" fill="#ec4899"/>
+  <polygon points="540,100 580,92 564,142" fill="#0284c7"/>
+  <!-- Sports cones -->
+  <polygon points="118,370 140,310 162,370" fill="#ff6b35" stroke="#24193d" stroke-width="3"/>
+  <polygon points="478,370 500,310 522,370" fill="#ff6b35" stroke="#24193d" stroke-width="3"/>
+  <!-- Three cheering kids -->
+  <g transform="translate(178,200)">
+    <rect x="18" y="84" width="52" height="82" rx="22" fill="#0d9488" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="44" cy="48" r="28" fill="#f3be97" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="36" cy="47" r="3" fill="#24193d"/><circle cx="52" cy="47" r="3" fill="#24193d"/>
+    <path d="M36 60 Q44 68 52 60" stroke="#24193d" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(274,186)">
+    <rect x="18" y="84" width="56" height="90" rx="22" fill="#6d28d9" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="46" cy="48" r="30" fill="#dfa076" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="38" cy="47" r="3" fill="#24193d"/><circle cx="54" cy="47" r="3" fill="#24193d"/>
+    <path d="M37 60 Q46 70 55 60" stroke="#24193d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(374,200)">
+    <rect x="18" y="84" width="52" height="82" rx="22" fill="#ec4899" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="44" cy="48" r="28" fill="#f7c8a5" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="36" cy="47" r="3" fill="#24193d"/><circle cx="52" cy="47" r="3" fill="#24193d"/>
+    <path d="M36 60 Q44 68 52 60" stroke="#24193d" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <!-- Trophy icon -->
+  <circle cx="320" cy="368" r="28" fill="#fbbf24" stroke="#ffffff" stroke-width="4"/>
+  <path d="M308 358 H332 V368 A12 12 0 0 1 308 368 Z" fill="#24193d"/>
+</svg>

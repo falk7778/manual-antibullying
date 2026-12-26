@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="leftBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+    <linearGradient id="rightBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4ed"/>
+      <stop offset="100%" stop-color="#e6f7f5"/>
+    </linearGradient>
+  </defs>
+  <!-- Split background -->
+  <rect x="0" y="0" width="400" height="450" fill="url(#leftBg)"/>
+  <rect x="400" y="0" width="400" height="450" fill="url(#rightBg)"/>
+  <line x1="400" y1="0" x2="400" y2="450" stroke="#ffffff" stroke-width="8"/>
+
+  <!-- LEFT: Online / Digital Safety -->
+  <rect x="48" y="64" width="304" height="214" rx="20" fill="#24193d" stroke="#ffffff" stroke-width="5"/>
+  <rect x="64" y="80" width="272" height="182" rx="12" fill="#f0f9ff"/>
+  <!-- Shield on screen -->
+  <path d="M200 108 L244 124 V162 C244 192 222 210 200 218 C178 210 156 192 156 162 V124 Z" fill="#0284c7" stroke="#24193d" stroke-width="3.5"/>
+  <rect x="186" y="156" width="28" height="24" rx="6" fill="#ffffff"/>
+  <path d="M191 156 V148 A9 9 0 0 1 209 148 V156" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Subtle message bubbles -->
+  <rect x="84" y="102" width="54" height="26" rx="10" fill="#ffe4ec" stroke="#e11d48" stroke-width="2.5"/>
+  <path d="M104 115 L118 115 M111 108 L111 122" stroke="#e11d48" stroke-width="3" stroke-linecap="round" transform="rotate(45 111 115)"/>
+  <rect x="262" y="198" width="54" height="26" rx="10" fill="#e6f7f5" stroke="#0d9488" stroke-width="2.5"/>
+  <path d="M279 211 L286 218 L299 204" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Child using tablet -->
+  <g transform="translate(145,270)">
+    <rect x="22" y="76" width="66" height="92" rx="28" fill="#0284c7" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="55" cy="42" r="32" fill="#f3be97" stroke="#24193d" stroke-width="3.5"/>
+    <path d="M22 40 Q24 8 55 8 Q88 8 88 40 Q74 26 55 26 Q34 26 22 40 Z" fill="#3b2219"/>
+    <circle cx="45" cy="42" r="3.2" fill="#24193d"/>
+    <circle cx="65" cy="42" r="3.2" fill="#24193d"/>
+    <path d="M47 56 Q55 62 63 56" stroke="#24193d" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT: Street & Shopping Safety -->
+  <rect x="448" y="64" width="304" height="190" rx="20" fill="#ffffff" stroke="#e4dff0" stroke-width="4"/>
+  <!-- Mall archways -->
+  <path d="M480 254 V154 A42 42 0 0 1 564 154 V254" fill="#ede9fe"/>
+  <path d="M636 254 V154 A42 42 0 0 1 720 154 V254" fill="#ccfbf1"/>
+  <rect x="466" y="102" width="268" height="22" rx="11" fill="#ff6b35" opacity="0.22"/>
+  <rect x="520" y="206" width="160" height="48" rx="10" fill="#0d9488" stroke="#24193d" stroke-width="3"/>
+  <circle cx="600" cy="230" r="12" fill="#ffffff"/>
+  <text x="600" y="235" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="14" fill="#0d9488">i</text>
+  <!-- Security guard smiling -->
+  <g transform="translate(550,152)">
+    <rect x="18" y="74" width="64" height="106" rx="26" fill="#24193d" stroke="#24193d" stroke-width="3"/>
+    <circle cx="50" cy="42" r="30" fill="#e6ae88" stroke="#24193d" stroke-width="3.5"/>
+    <path d="M18 32 Q50 10 82 32 L78 20 Q50 2 22 20 Z" fill="#24193d"/>
+    <rect x="26" y="14" width="48" height="10" rx="4" fill="#0d9488"/>
+    <circle cx="42" cy="42" r="3" fill="#24193d"/>
+    <circle cx="58" cy="42" r="3" fill="#24193d"/>
+    <path d="M42 56 Q50 64 58 56" stroke="#24193d" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <!-- Calm child approaching guard -->
+  <g transform="translate(465,260)">
+    <rect x="18" y="64" width="50" height="90" rx="20" fill="#ff6b35" stroke="#24193d" stroke-width="3.5"/>
+    <circle cx="43" cy="36" r="25" fill="#f7c8a5" stroke="#24193d" stroke-width="3.5"/>
+    <path d="M18 34 Q20 8 43 8 Q68 8 68 34 Q56 22 43 22 Q28 22 18 34 Z" fill="#5b341c"/>
+    <circle cx="36" cy="36" r="2.8" fill="#24193d"/>
+    <circle cx="50" cy="36" r="2.8" fill="#24193d"/>
+    <path d="M38 48 Q43 52 48 48" stroke="#24193d" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- Center divider emblem -->
+  <circle cx="400" cy="225" r="34" fill="#6d28d9" stroke="#ffffff" stroke-width="6"/>
+  <path d="M400 205 L418 212 V227 C418 238 409 245 400 249 C391 245 382 238 382 227 V212 Z" fill="#ffffff"/>
+</svg>

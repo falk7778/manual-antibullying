@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#fef3e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky5)"/>
+  <!-- Clouds & sun -->
+  <circle cx="670" cy="86" r="42" fill="#fde68a"/>
+  <path d="M110 105 Q110 82 136 82 Q152 62 178 76 Q204 72 212 96 Q230 98 228 116 L108 116 Z" fill="#ffffff" opacity="0.88"/>
+  <!-- Trees -->
+  <rect x="65" y="210" width="22" height="125" rx="6" fill="#8b5e3c"/>
+  <circle cx="76" cy="195" r="56" fill="#0d9488"/>
+  <circle cx="46" cy="212" r="34" fill="#14b8a6"/>
+  <circle cx="108" cy="210" r="38" fill="#14b8a6"/>
+  <!-- Ground -->
+  <rect x="0" y="325" width="800" height="125" fill="#d1fae5"/>
+  <path d="M0 325 Q220 302 450 328 Q640 345 800 315 L800 450 L0 450 Z" fill="#a7f3d0"/>
+  <!-- Playground slide structure -->
+  <g transform="translate(500,145)">
+    <rect x="20" y="40" width="110" height="16" rx="6" fill="#6d28d9" stroke="#24193d" stroke-width="3"/>
+    <rect x="26" y="56" width="12" height="145" fill="#4c1d95" stroke="#24193d" stroke-width="2.5"/>
+    <rect x="112" y="56" width="12" height="145" fill="#4c1d95" stroke="#24193d" stroke-width="2.5"/>
+    <!-- Roof -->
+    <polygon points="8,44 75,0 142,44" fill="#ff6b35" stroke="#24193d" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Slide chute -->
+    <path d="M126 60 Q180 120 226 196 L196 202 Q154 134 114 78 Z" fill="#ec4899" stroke="#24193d" stroke-width="3"/>
+  </g>
+  <!-- Two kids daring/beckoning on left -->
+  <g transform="translate(180,192)">
+    <rect x="18" y="84" width="52" height="82" rx="22" fill="#ec4899" stroke="#24193d" stroke-width="3.5"/>
+    <rect x="24" y="160" width="16" height="44" rx="6" fill="#24193d"/>
+    <rect x="48" y="160" width="16" height="44" rx="6" fill="#24193d"/>
+    <circle cx="44" cy="48" r="28" fill="#f3be97" stroke="#24193d" stroke-width="3.5"/>
+    <path d="M16 44 Q18 14 44 14 Q72 14 72 44 Q62 28 44 28 Q26 28 16 44 Z" fill="#4a2c2a"/>
+    <circle cx="38" cy="48" r="3" fill="#24193d"/>
+    <circle cx="54" cy="48" r="3" fill="#24193d"/>
+    <path d="M40 60 Q52 66 56 58" stroke="#24193d" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Pointing arm -->
+    <path d="M68 106 L124 96" stroke="#f3be97" stroke-width="13" stroke-linecap="round"/>
+    <path d="M68 106 L124 96" stroke="#24193d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Confident hesitant child saying no -->
+  <g transform="translate(365,196)">
+    <rect x="20" y="82" width="58" height="86" rx="24" fill="#6d28d9" stroke="#24193d" stroke-width="3.5"/>
+    <rect x="26" y="162" width="17" height="46" rx="6" fill="#0f766e" stroke="#24193d" stroke-width="2.5"/>
+    <rect x="52" y="162" width="17" height="46" rx="6" fill="#0f766e" stroke="#24193d" stroke-width="2.5"/>
+    <circle cx="49" cy="48" r="30" fill="#d89b72" stroke="#24193d" stroke-width="3.5"/>
+    <path d="M18 46 Q20 12 49 12 Q80 12 80 46 Q68 28 49 28 Q30 28 18 46 Z" fill="#24193d"/>
+    <circle cx="40" cy="48" r="3.2" fill="#24193d"/>
+    <circle cx="58" cy="48" r="3.2" fill="#24193d"/>
+    <!-- Firm calm line smile -->
+    <path d="M40 62 Q49 67 58 62" stroke="#24193d" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Raised stop hand -->
+    <path d="M22 110 L-8 88" stroke="#d89b72" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="-12" cy="84" r="10" fill="#d89b72" stroke="#24193d" stroke-width="3"/>
+  </g>
+  <!-- Shield emblem -->
+  <g transform="translate(310,115)">
+    <path d="M35 0 L68 12 V38 C68 60 50 74 35 80 C20 74 2 60 2 38 V12 Z" fill="#0d9488" stroke="#ffffff" stroke-width="4"/>
+    <path d="M21 39 L31 49 L50 28" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
