@@ -40,6 +40,57 @@
   const pkgBtn = document.getElementById('pk-go');
   let selectedPkg = 'completo';
 
+  function mergeQueryParams(baseUrl, sourceSearch) {
+    if (!sourceSearch) return baseUrl;
+    try {
+      const target = new URL(baseUrl);
+      const source = new URLSearchParams(sourceSearch);
+      source.forEach((value, key) => {
+        if (!target.searchParams.has(key)) {
+          target.searchParams.set(key, value);
+        }
+      });
+      return target.toString();
+    } catch (_) {
+      return baseUrl;
+    }
+  }
+
+  function buildCheckoutUrl(plan, linkEl) {
+    const baseUrl = CHECKOUT_URLS[plan] || CHECKOUT_URLS.completo;
+    const rawHref = linkEl && linkEl.getAttribute ? linkEl.getAttribute('href') : '';
+    const hrefToUse = rawHref && rawHref.startsWith(baseUrl) ? rawHref : baseUrl;
+
+    // Prioriza as UTMs já decoradas pelo script da UTMify no href do link
+    // e complementa com window.location.search caso algum parâmetro falte.
+    let finalUrl = mergeQueryParams(hrefToUse, window.location.search);
+
+    // Se for um <button> (ex.: modal de upgrade), reaproveita a query string
+    // decorada pela UTMify em qualquer link <a> de checkout já presente na página.
+    if (finalUrl === baseUrl || !finalUrl.includes('?')) {
+      const decoratedLink = document.querySelector(`a[href^="${baseUrl}?"]`);
+      if (decoratedLink) {
+        const decoratedHref = decoratedLink.getAttribute('href');
+        if (decoratedHref) finalUrl = decoratedHref;
+      }
+    }
+
+    return finalUrl;
+  }
+
+  function setLinkHrefPreservingParams(el, plan) {
+    if (!el) return;
+    const baseUrl = CHECKOUT_URLS[plan] || CHECKOUT_URLS.completo;
+    const currentHref = el.getAttribute('href') || '';
+    const qIdx = currentHref.indexOf('?');
+    const existingSearch = qIdx !== -1 ? currentHref.slice(qIdx) : '';
+    const nextUrl = mergeQueryParams(
+      mergeQueryParams(baseUrl, existingSearch),
+      window.location.search
+    );
+    el.setAttribute('href', nextUrl);
+  }
+
   function selectPackage(pkg) {
     selectedPkg = pkg;
     pkgCards.forEach((card) => {
@@ -52,11 +103,11 @@
       if (pkg === 'completo') {
         pkgBtn.textContent = 'Quero o Pacote Completo →';
         pkgBtn.dataset.plan = 'completo';
-        pkgBtn.setAttribute('href', CHECKOUT_URLS.completo);
+        setLinkHrefPreservingParams(pkgBtn, 'completo');
       } else {
         pkgBtn.textContent = 'Quero só o Manual →';
         pkgBtn.dataset.plan = 'basico';
-        pkgBtn.setAttribute('href', CHECKOUT_URLS.basico);
+        setLinkHrefPreservingParams(pkgBtn, 'basico');
       }
     }
   }
@@ -96,29 +147,35 @@
     }
   });
 
-  function goToCheckout(plan) {
-    const url = CHECKOUT_URLS[plan] || CHECKOUT_URLS.completo;
-    window.location.href = url;
+  let isNavigatingToCheckout = false;
+  function goToCheckout(plan, linkEl) {
+    if (isNavigatingToCheckout) return;
+    isNavigatingToCheckout = true;
+    const url = buildCheckoutUrl(plan, linkEl);
+    // Pequeno intervalo para o pixel da UTMify e o Meta Pixel concluírem o InitiateCheckout
+    setTimeout(() => {
+      window.location.href = url;
+    }, 350);
   }
 
   if (pkgBtn) {
-    pkgBtn.setAttribute('href', CHECKOUT_URLS.completo);
+    setLinkHrefPreservingParams(pkgBtn, 'completo');
     pkgBtn.addEventListener('click', (e) => {
       e.preventDefault();
       if (selectedPkg === 'basico') {
         openModal('manual-basic-upgrade');
       } else {
-        goToCheckout('completo');
+        goToCheckout('completo', pkgBtn);
       }
     });
   }
 
   document.querySelectorAll('[data-direct-checkout]').forEach((btn) => {
     const plan = btn.dataset.directCheckout || 'completo';
-    btn.setAttribute('href', CHECKOUT_URLS[plan] || CHECKOUT_URLS.completo);
+    setLinkHrefPreservingParams(btn, plan);
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      goToCheckout(plan);
+      goToCheckout(plan, btn);
     });
   });
 
@@ -127,7 +184,7 @@
     acceptUpgrade.addEventListener('click', () => {
       closeModal(document.getElementById('manual-basic-upgrade'));
       selectPackage('completo');
-      goToCheckout('completo');
+      goToCheckout('completo', pkgBtn);
     });
   }
 
@@ -135,7 +192,7 @@
   if (keepBasic) {
     keepBasic.addEventListener('click', () => {
       closeModal(document.getElementById('manual-basic-upgrade'));
-      goToCheckout('basico');
+      goToCheckout('basico', null);
     });
   }
 
